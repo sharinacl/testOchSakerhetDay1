@@ -22,26 +22,10 @@ class WigosStationIdentifierTest {
 
     // Another silly test that uses a parameritized test with a method source
     @ParameterizedTest
-    @MethodSource("provideStationIds")
+    @ValueSource(strings = {"0-20000-0-02531", "0-1000-0-034531", "0-20000-0-abc"})
     void testCanParseToString(String idString) {
         WigosStationIdentifier identifier = WigosStationIdentifier.parse(idString);
         assertThat(identifier).hasToString(idString);
     }
 
-    private static Stream<Arguments> provideStationIds() {
-        // Uses a seed so the "randomness" will always be the same
-        RandomGenerator random = RandomGeneratorFactory.getDefault().create(123456);
-
-        // This could of course simply been a list...
-        return Stream.generate(() -> {
-            int series = 0;
-            int issuerOfIdentifier = random.nextInt(0, 65535);
-            int issueNumber = random.nextInt(0, 65535);
-            int localIdentifier = random.nextInt(0, Integer.MAX_VALUE);
-            
-            var id = series + "-" + issuerOfIdentifier + "-" + issueNumber + "-" + localIdentifier;
-
-            return Arguments.of(id);
-        }).limit(10);
-    }
 }
